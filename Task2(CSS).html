@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete CSS Task</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5f0;
+    padding: 40px 15px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+section {
+    background: white;
+    padding: 40px 20px;
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.main-list {
+    width: 400px;
+    max-width: 100%;
+    list-style: none;
+}
+
+.main-list li {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 17px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.number {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+.one { background: linear-gradient(90deg,#df6756,#bc423c); }
+.two { background: linear-gradient(90deg,#e9c45c,#d6a82d); }
+.three { background: linear-gradient(90deg,#b6df68,#91ca37); }
+.four { background: linear-gradient(90deg,#26b7a7,#008e7d); }
+.five { background: linear-gradient(90deg,#09a8e2,#087bc2); }
+.six { background: linear-gradient(90deg,#328fda,#1264bd); }
+.seven { background: linear-gradient(90deg,#e66e63,#cf4b46); }
+
+
+.text-list {
+    width: 350px;
+    max-width: 100%;
+    list-style: none;
+    margin: 15px 0 35px;
+}
+
+.text-list li {
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.blue-list li {
+    background: #304eaa;
+    color: white;
+}
+
+.yellow-list {
+    counter-reset: yellow;
+}
+
+.yellow-list li {
+    background: #e5cb55;
+    margin-left: 35px;
+    position: relative;
+}
+
+.yellow-list li::before {
+    counter-increment: yellow;
+    content: counter(yellow);
+    position: absolute;
+    left: -35px;
+    top: -5px;
+    background: #19b9b3;
+    color: white;
+    padding: 10px;
+    transform: rotate(-15deg);
+}
+
+.cyan-list li {
+    background: #12b6cf;
+    color: white;
+}
+
+.red-list {
+    counter-reset: red;
+}
+
+.red-list li {
+    background: #e8755c;
+    position: relative;
+    padding-left: 40px;
+}
+
+.red-list li::before {
+    counter-increment: red;
+    content: counter(red);
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #d94f3d;
+    color: white;
+    padding: 7px 12px;
+}
+
+.green-list {
+    counter-reset: green;
+}
+
+.green-list li {
+    background: #76bd78;
+    color: white;
+    border-radius: 30px;
+    padding-left: 40px;
+    position: relative;
+}
+
+.green-list li::before {
+    counter-increment: green;
+    content: counter(green);
+    position: absolute;
+    left: 0;
+    background: #54a960;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 27px;
+}
+
+.arrow-list li {
+    background: #078bd5;
+    color: white;
+    position: relative;
+    padding-left: 18px;
+}
+
+.arrow-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 10px solid white;
+}
+
+.pricing-card {
+    width: 340px;
+    max-width: 100%;
+    background: linear-gradient(145deg,#152e50,#2262a0);
+    color: white;
+    padding: 40px 30px 30px;
+    border-radius: 25px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.popular {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #08c5d5;
+    color: #07526c;
+    padding: 9px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.pricing-card h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    color: #c8e5f7;
+}
+
+.price {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.price small {
+    font-size: 16px;
+}
+
+.description {
+    color: #c5d6e7;
+    margin-bottom: 30px;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features li {
+    margin: 17px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.check {
+    background: #08b9d0;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.unavailable {
+    color: #9eb5c7;
+    text-decoration: line-through;
+}
+
+.unavailable .check {
+    background: #e4e9df;
+    color: #a4b0b2;
+}
+
+.pro-button {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #05c9e0;
+    border-radius: 15px;
+    background: #08c5d5;
+    color: #075b7b;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pro-button:hover {
+    background: white;
+}
+
+.product-container {
+    background: linear-gradient(145deg,#172c43,#236b92);
+    padding: 30px;
+    width: 350px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.product-card {
+    width: 230px;
+    background: linear-gradient(145deg,#315d78,#1d4968);
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.product-image {
+    height: 155px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,190,220,0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-overlay button {
+    background: #e7e9dc;
+    border: none;
+    padding: 9px 15px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product-info {
+    padding: 20px 15px 25px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #00e5e8;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product-info p {
+    color: #c4d7df;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.project-card {
+    width: 490px;
+    max-width: 100%;
+    min-height: 210px;
+    border-radius: 22px;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(
+        110deg,
+        #a7475d,
+        #e77a53,
+        #f6bd32
+    );
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #344c69;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.profile small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.profile h4 {
+    font-size: 13px;
+}
+
+.project-card h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.project-card .project-description {
+    max-width: 250px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #f7e9e1;
+}
+
+.project-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.project-stats strong {
+    display: block;
+    font-size: 20px;
+}
+
+.project-stats small {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.language {
+    position: absolute;
+    right: 35px;
+    bottom: 55px;
+    background: rgba(100,70,60,0.5);
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.blog-card {
+    width: 370px;
+    max-width: 100%;
+    background: #e9f0e5;
+    border: 25px solid #253b4c;
+    border-bottom-width: 25px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.blog-content {
+    padding: 25px;
+    color: #536a68;
+}
+
+.blog-content h2 {
+    margin-bottom: 8px;
+    font-size: 21px;
+    color: #31534f;
+}
+
+.blog-content p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.blog-footer {
+    border-top: 1px solid #d4ded5;
+    margin-top: 20px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.blog-footer small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.blog-footer span {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:500px) {
+
+    body {
+        padding: 15px 8px;
+    }
+
+    section {
+        padding: 30px 12px;
+    }
+
+    .main-list li {
+        font-size: 14px;
+    }
+
+    .number {
+        width: 50px;
+        height: 50px;
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+
+    .language {
+        right: 15px;
+    }
+
+    .blog-card {
+        border-width: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<!-- 1. NUMBERED LIST -->
+
+<section>
+
+<h2>CSS Styling</h2>
+
+<ol class="main-list">
+
+<li class="one">
+<span class="number">01</span>
+Selecting Elements
+</li>
+
+<li class="two">
+<span class="number">02</span>
+Establishing Visual Styles
+</li>
+
+<li class="three">
+<span class="number">03</span>
+Applying Cascading Rules
+</li>
+
+<li class="four">
+<span class="number">04</span>
+Styling Hierarchy
+</li>
+
+<li class="five">
+<span class="number">05</span>
+External Stylesheets
+</li>
+
+<li class="six">
+<span class="number">06</span>
+Rendering
+</li>
+
+<li class="seven">
+<span class="number">07</span>
+Dynamic Changes
+</li>
+
+</ol>
+
+</section>
+
+
+<!-- 2. LIST STYLING -->
+
+<section>
+
+<h2>Different List Styles</h2>
+
+<ul class="text-list blue-list">
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+</ul>
+
+<ol class="text-list yellow-list">
+<li>Formget Online Form Builder Create Online</li>
+<li>Formget Online Form Builder Create Online</li>
+<li>Formget Online Form Builder Create Online</li>
+</ol>
+
+<ul class="text-list cyan-list">
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+</ul>
+
+<ol class="text-list red-list">
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+</ol>
+
+<ol class="text-list green-list">
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+</ol>
+
+<ul class="text-list arrow-list">
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+<li>Formget Online Form Builder Create Online Forms</li>
+</ul>
+
+</section>
+
+
+<!-- 3. PRICING CARD -->
+
+<section>
+
+<h2>Pricing Card</h2>
+
+<div class="pricing-card">
+
+<div class="popular">MOST POPULAR</div>
+
+<h3>Pro</h3>
+
+<div class="price">$19<small>/mo</small></div>
+
+<p class="description">For growing products</p>
+
+<ul class="features">
+
+<li>
+<span class="check">✓</span>
+Unlimited projects
+</li>
+
+<li>
+<span class="check">✓</span>
+Priority support
+</li>
+
+<li>
+<span class="check">✓</span>
+Custom domain
+</li>
+
+<li class="unavailable">
+<span class="check">−</span>
+Team seats
+</li>
+
+</ul>
+
+<button class="pro-button">Go Pro</button>
+
+</div>
+
+</section>
+
+
+<!-- 4. PRODUCT CARDS -->
+
+<section>
+
+<h2>Product Cards</h2>
+
+<div class="product-container">
+
+
+<!-- HEADPHONE -->
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+alt="Headphone">
+
+<div class="product-overlay">
+
+<button>ADD TO CART</button>
+<button>VIEW DETAILS</button>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>HEADPHONE</h3>
+
+<div class="product-price">$29.99</div>
+
+<p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
+
+</div>
+
+</div>
+
+
+<!-- LAPTOP -->
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
+alt="Laptop">
+
+<div class="product-overlay">
+
+<button>ADD TO CART</button>
+<button>VIEW DETAILS</button>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>LAPTOP</h3>
+
+<div class="product-price">$599.99</div>
+
+<p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- 5. PROJECT CARD -->
+
+<section>
+
+<h2>Project Card</h2>
+
+<div class="project-card">
+
+<div class="profile">
+
+<div class="avatar">👨🏻‍💻</div>
+
+<div>
+<small>DEVELOPER</small>
+<h4>itsjustayush</h4>
+</div>
+
+</div>
+
+<h1>Oblivion</h1>
+
+<p class="project-description">
+Oblivion is a minimalist, ambient focus space and Pomodoro
+study timer with integrated Spotify playlists, live weather,
+tasks, and productivity analytics.
+</p>
+
+<div class="project-stats">
+
+<div>
+<small>STARS</small>
+<strong>0</strong>
+</div>
+
+<div>
+<small>FORKS</small>
+<strong>0</strong>
+</div>
+
+</div>
+
+<div class="language">TYPESCRIPT</div>
+
+</div>
+
+</section>
+
+
+<!-- 6. BLOG CARD -->
+
+<section>
+
+<h2>Blog Card</h2>
+
+<div class="blog-card">
+
+<img
+src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800"
+alt="Forest">
+
+<div class="blog-content">
+
+<h2>Lorem Ipsum</h2>
+
+<p>
+Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+Adipisci animi assumenda cumque deserunt dolorum ex exercitationem.
+</p>
+
+<div class="blog-footer">
+
+<div>
+<small>AUTHOR</small>
+<span>JOHN DOE</span>
+</div>
+
+<div>
+<small>TAGS</small>
+<span>DESIGN, FRONT END</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+
+</html>
